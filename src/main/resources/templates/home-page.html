@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --header-bg: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding-top: 80px; /* Space for the fixed header */
+        }
+        /* App Bar Styling */
+        .app-bar {
+            background-color: var(--header-bg);
+            box-shadow: var(--card-shadow);
+            padding: 0 5%;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 90%;
+            z-index: 1000;
+        }
+        .app-bar .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .app-bar .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .user-actions .user-name {
+            font-weight: 600;
+        }
+        .user-actions .logout-btn {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            background: none;
+            border: 1px solid var(--primary-color);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+        .user-actions .logout-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px); /* Full height minus header */
+            text-align: center;
+            padding: 20px;
+        }
+        .content-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            max-width: 600px;
+        }
+        .content-box h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .content-box p {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+        }
+        .btn-passkey {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-passkey:hover {
+            background-color: #218838;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<header class="app-bar">
+    <div class="brand">MyApp</div>
+    <div class="user-actions">
+        <div th:if="${user}" class="d-flex align-items-center">
+                <span class="user-name">Welcome,
+                    <span th:text="${user.name}">User</span>
+                </span>
+
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="content-box">
+        <h1>Welcome to the Future of Security</h1>
+        <p>Enhance your account security by registering a passkey. It's a faster, safer way to sign in without passwords.</p>
+
+        <a th:href="@{/passkey/register}" class="btn-passkey">Register a Passkey</a>
+    </div>
+</main>
+
+</body>
+</html>

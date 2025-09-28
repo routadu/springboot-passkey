@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Error - ' + ${statusCode}">Error</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #007bff;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --light-text-color: #6c757d;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .error-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border-top: 5px solid var(--danger-color);
+        }
+
+        .status-code {
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--danger-color);
+            margin: 0;
+            line-height: 1;
+        }
+
+        .error-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .error-message {
+            font-size: 1rem;
+            color: var(--light-text-color);
+            margin: 20px 0 30px;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .home-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="error-container">
+
+    <h1 class="status-code" th:text="${statusCode}">400</h1>
+
+    <h2 class="error-title" th:switch="${statusCode}">
+        <span th:case="400">Bad Request</span>
+        <span th:case="403">Forbidden</span>
+        <span th:case="404">Page Not Found</span>
+        <span th:case="500">Internal Server Error</span>
+        <span th:case="*">An Unexpected Error Occurred</span> </h2>
+
+    <p class="error-message" th:text="${message}">
+        Sorry, we couldn't process your request. The details have been provided by the server.
+    </p>
+
+    <a th:href="@{/}" class="home-button">Go to Homepage</a>
+
+</div>
+
+</body>
+</html>

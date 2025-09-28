@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: Spring PassKey
+
+  datasource:
+    username: springboot
+    password: springboot
+    url: "jdbc:mysql://localhost:3306/springboot"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true

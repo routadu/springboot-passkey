@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account (JSON)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f4f7f6;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --input-border-color: #ced4da;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .form-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--input-border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--secondary-color);
+        }
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #messageArea {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        .message-success { background-color: #d4edda; color: var(--success-color); }
+        .message-error { background-color: #f8d7da; color: var(--danger-color); }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Create Account</h2>
+
+    <div id="messageArea"></div>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   title="Name must be 3-50 characters and can include letters, spaces, hyphens, and apostrophes.">
+        </div>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username"
+                   title="Username must be 4-20 characters and can only contain letters, numbers, and hyphens.">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email"
+                   title="Please enter a valid email address.">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   title="Must be at least 8 characters, with one uppercase, one lowercase, and one special character from @, $, #, -">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+
+    <div class="form-footer">
+        <p>Already have an account? <a href="/login">Sign In</a></p>
+    </div>
+</div>
+
+<script>
+    const registerForm = document.getElementById('registerForm');
+    const messageArea = document.getElementById('messageArea');
+
+    registerForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(registerForm);
+        const data = Object.fromEntries(formData.entries());
+
+        messageArea.textContent = '';
+        messageArea.style.display = 'none';
+        messageArea.className = '';
+
+        try {
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                messageArea.textContent = result.message || 'Registration successful! Redirecting...';
+                messageArea.classList.add('message-success');
+                messageArea.style.display = 'block';
+                setTimeout(() => { window.location.href = '/login?success=true'; }, 2000);
+            } else {
+                const errorData = await response.json();
+                messageArea.textContent = errorData.message || 'Registration failed. Please try again.';
+                messageArea.classList.add('message-error');
+                messageArea.style.display = 'block';
+            }
+        } catch (error) {
+            messageArea.textContent = 'An unexpected error occurred. Please check your connection.';
+            messageArea.classList.add('message-error');
+            messageArea.style.display = 'block';
+        }
+    });
+</script>
+</body>
+</html>
